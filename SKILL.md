@@ -1,11 +1,11 @@
 ---
 name: honny-multiphoto
 description: >
-  Honny 多图生成技能 - 一致性模特同场景不同表情不同动作 4图生成。
-  支持上传参考图（模特图），生成同模特在同场景下的不同表情、不同动作的四宫格图片。
+  Honny 套图生成技能 - 一致性模特同场景不同表情不同动作 多张图片生成。
+  支持上传参考图（模特图），生成同模特在同场景下的不同表情、不同动作的多张套图。
   任务间隔5分钟，避免API并发限制。生成后自动注入 iPhone 16 Pro 风格 EXIF。
 
-  触发关键词：多图、4图、同场景不同表情、模特多动作、一致性套图
+  触发关键词：多图、套图、同场景不同表情、模特多动作、一致性套图
 allowed-tools:
   - read
   - write
@@ -25,7 +25,7 @@ allowed-edit-paths:
 |------|------|
 | **同场景多动作** | 同一模特在同一场景下的不同表情、不同动作 |
 | **人物一致性** | 基于参考图（模特图）保持角色一致性 |
-| **4图生成** | 一次生成4张图片（2x2宫格） |
+| **多图生成** | 一次生成多张图片（ RunningHub 工作流返回图片） |
 | **任务间隔** | 每任务间隔5分钟，避免API并发限制 |
 | **EXIF 注入** | 自动注入 iPhone 16 Pro 风格相机信息 |
 
@@ -108,11 +108,11 @@ Form: file=@图片路径
 ### 命令行
 
 ```bash
-# 生成4图（只需要提供模特参考图）
+# 生成多图（只需要提供模特参考图）
 python3 ~/.openclaw/skills/honny-multiphoto/scripts/multiphoto.py \
   <参考图路径> [输出目录]
 
-# 示例 - 使用模特图生成同场景4图
+# 示例 - 使用模特图生成同场景多图
 python3 ~/.openclaw/skills/honny-multiphoto/scripts/multiphoto.py \
   ./model_photo.jpg ./output/
 ```
